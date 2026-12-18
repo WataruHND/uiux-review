@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UX Lens</title>
+<link rel="stylesheet" href="/canvas.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.65 -apple-system,"Hiragino Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);background:var(--ground)}
+.wrap{max-width:1512px;margin:0 auto;padding:28px clamp(16px,3vw,32px) 64px}
+h1{font-size:24px;margin:0 0 4px}.lead{color:#57606a;margin:0 0 20px;font-size:14px}
+h2{font-size:18px;margin:36px 0 12px}h3{font-size:15px;margin:0 0 4px}
+.card{background:var(--paper);border:1px solid var(--stroke);border-radius:var(--radius);padding:18px 20px}
+#form{display:grid;gap:10px}
+.url-field,.ai-fields{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.ai-fields{grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+#form label{display:grid;gap:4px;font-size:14px;font-weight:700;min-width:0}
+#form input,#form select{width:100%;min-width:0;font:inherit;font-weight:400;padding:10px 12px;border:1px solid var(--stroke);border-radius:8px;background:var(--paper)}
+#form .note{margin:0}
+@media(max-width:560px){.url-field,.ai-fields{grid-template-columns:minmax(0,1fr)}.url-field button{justify-self:start}}
+.aisum{font-size:14px;margin:0 0 8px}
+button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid #b6bcc4;background:#fff;padding:9px 16px;min-height:44px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button:disabled{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.samples{margin-top:12px;font-size:13px;color:#57606a;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.samples button{min-height:36px;padding:4px 12px;font-size:13px}
+.note{font-size:12px;color:#57606a;margin-top:10px}
+#progress{margin-top:16px}.steps{display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.steps li{font-size:13px;padding:2px 10px;border-radius:12px;background:#eef0f3;color:#57606a}
+.steps li.on{background:#1f5fbf;color:#fff}.steps li.done{background:#d6eadf;color:#1a6b3c}
+#detail{margin:8px 0 0;color:#57606a;font-size:14px}
+.err{color:#b42318;background:#fef3f2;border:1px solid #fecdca;border-radius:8px;padding:10px 14px;margin-top:12px}
+.hidden{display:none}
+.sum{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0 0}
+.pill{border-radius:8px;padding:6px 14px;font-size:14px;border:1px solid #d8dce1;background:#fff}
+.pill b{font-size:20px;margin-right:4px}
+.pill.high b{color:#b42318}.pill.mid b{color:#b54708}.pill.low b{color:#57606a}
+.finding{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:14px 0;border-top:1px solid #eef0f3}.finding:first-child{border-top:0}
+.sev{font-size:12px;font-weight:700;border-radius:4px;padding:1px 8px;height:fit-content;color:#fff;background:#57606a}
+.sev.high{background:#b42318}.sev.mid{background:#b54708}
+.area{font-size:12px;color:#57606a;border:1px solid #d8dce1;border-radius:10px;padding:0 8px;margin-left:6px;font-weight:400}
+.why{margin:2px 0;font-size:14px}.ev{font-size:13px;color:#57606a}.ex{font-size:13px;color:#57606a}
+.fnote{font-size:12px;color:#8a5a00;background:#fff8e6;border-radius:6px;padding:4px 8px;margin-top:4px}
+.good li{margin:2px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent);font-weight:700}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px;align-items:center;font-size:13px;color:#57606a}
+.tools button{min-height:36px;padding:3px 12px;font-size:13px}.tools button[aria-pressed=true]{background:#1f2328;color:#fff}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pane .lab{font-weight:700;font-size:14px;margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.badge{font-size:12px;color:#fff;background:#57606a;border-radius:4px;padding:0 8px}.badge.new{background:#1a6b3c}
+.shot{height:620px;overflow:auto;border:1px solid #c8ccd2;border-radius:6px;background:#fff}
+.shot img{display:block;width:100%;height:auto}
+.pair.mobile .shot{max-width:390px;margin:0 auto}
+.metrics{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:#57606a;border-top:1px solid #eef0f3;padding-top:8px}
+.metrics b{color:#1f2328}.metrics .up b{color:#1a7f37}.metrics .down b{color:#cf222e}
+ul.chg{margin:6px 0 10px;padding-left:20px;font-size:14px}
+.tag{font-size:12px;color:#57606a;border:1px solid #d8dce1;border-radius:10px;padding:0 8px;margin-left:8px;font-weight:400}
+.limits{font-size:13px;color:#57606a}
+@media (max-width:820px){.pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>UX Lens</h1>
+  <p class="lead">サイトの改善を、その場で試す。</p>
+
+  <div class="card">
+    <form id="form" autocomplete="off">
+      <div class="ai-fields">
+        <label for="provider">AI提供元
+          <select id="provider" aria-describedby="ai-note" required><option value="" disabled selected>読み込み中…</option></select>
+        </label>
+        <label for="apikey">APIキー
+          <input type="password" id="apikey" autocomplete="off" aria-describedby="ai-note" autocapitalize="off" spellcheck="false" required>
+        </label>
+      </div>
+      <p class="note" id="ai-note">キーは保存しません。選んだAI提供元に、ページの構造と文言（画像を除く）を送ります。</p>
+      <div class="url-field">
+        <label for="url">診断するサイト
+          <input type="url" id="url" placeholder="https://example.com" inputmode="url" required>
+        </label>
+        <button class="primary" id="go" type="submit">AIで診断する</button>
+      </div>
+    </form>
+    <div class="samples">AIなしでサンプルを試す：<span id="samples"></span></div>
+    <p class="note">公開されている Web サイトだけ解析できます(社内アドレスや localhost は拒否します)。PC 幅の画面が中心で、スマホ幅は取れた場合だけ表示します。1 回あたり 15〜60 秒ほどかかります。</p>
+    <div id="progress" class="hidden" aria-live="polite">
+      <ul class="steps" id="steps"></ul>
+      <p id="detail"></p>
+    </div>
+    <div id="error" class="err hidden" role="alert"></div>
+  </div>
+
+  <div id="result" class="hidden"></div>
+</div>
+<script src="/app.js" type="module"></script>
+</body>
+</html>

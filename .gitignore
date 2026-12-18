@@ -1,0 +1,25 @@
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+.yomiyasu/
+/app/data/
+/app/demo/out/
+/app/demo/tmp/
+/demo-video/out/
+/demo-video/work/
+/out/
+/work/
+
+# アプリ本体とデモ録画で使わない旧試作。
+/compare.mjs
+/ops.mjs
+/perceive.mjs
+/probe.mjs
+/proposals.mjs
+/read.mjs
+/package.json
+/package-lock.json
+/demo-video/build.mjs
+/demo-video/scenes.mjs

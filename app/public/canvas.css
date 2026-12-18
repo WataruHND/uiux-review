@@ -1,0 +1,34 @@
+/* モックと共通の色・境界線・操作状態。既存の画面にも同じ値を使う。 */
+:root{--ground:#edf0f5;--paper:#fff;--ink:#202941;--stroke:#d0d8e5;--accent:#35459d;--done:#176349;--radius:10px}
+[hidden]{display:none!important}
+.preview-result .tabs,.preview-result .tools{justify-content:center}
+.result-details{margin-top:12px}
+summary{cursor:pointer;font-weight:650}
+.preview-result+.result-details{margin-top:20px}
+#result>.card>img{display:block;max-width:100%;height:auto}
+.canvas-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px 12px;max-width:840px;margin:0 auto 10px;font-size:13px}
+.shot.canvas-shot{--rail:216px;--site-width:840px;height:min(65svh,650px);background:transparent;border:0;scrollbar-gutter:stable both-edges;overflow-x:hidden}
+.canvas[data-size=mobile] .canvas-shot{--site-width:390px}
+.canvas-stage{position:relative;width:min(calc(100% - 2 * var(--rail)),var(--site-width));margin:16px auto 90px;background:var(--paper);outline:1px solid var(--stroke);border-radius:var(--radius)}
+.canvas-images{border-radius:inherit;overflow:hidden}
+.canvas-outline{position:absolute;pointer-events:none;outline:2px solid var(--accent);outline-offset:-2px}
+.canvas-pin{position:absolute;z-index:1;display:grid;place-items:center;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:50%;translate:0 -50%;background:var(--accent);color:#fff;box-shadow:0 0 0 2px var(--paper);font-size:14px;font-weight:750}
+.canvas-pin[data-side=left]{left:-20px}.canvas-pin[data-side=right]{right:-20px}
+.canvas-pin[aria-expanded=true]{z-index:3;box-shadow:0 0 0 3px #a6b1e8}
+.canvas-pin[data-applied=true]{background:var(--done)}
+.canvas-panel{position:absolute;z-index:2;width:174px;padding:9px 41px 4px 12px;translate:0 -24px;border:1px solid var(--stroke);border-radius:var(--radius);background:var(--paper);box-shadow:0 8px 22px #2029411a}
+.canvas-panel[data-side=left]{right:calc(100% + 28px)}.canvas-panel[data-side=right]{left:calc(100% + 28px)}
+.canvas-panel::before{content:"";position:absolute;top:0;width:10px;height:48px}
+.canvas-panel[data-side=left]::before{left:100%}.canvas-panel[data-side=right]::before{right:100%}
+.canvas-panel h3{margin:0;font-size:14px;line-height:1.45}
+.canvas-panel .ex:not(:empty){display:block;font-size:12px;margin:3px 0}
+.canvas-try{display:flex;align-items:center;gap:7px;min-height:44px;color:var(--accent);font-size:13px;font-weight:750;cursor:pointer}
+.canvas-try input{margin:0;width:18px;height:18px;accent-color:var(--accent)}
+.canvas-dismiss{position:absolute;right:0;top:0;width:40px;min-height:40px;padding:0;border:0;background:none;font-size:18px}
+@media(max-width:960px){
+  .shot.canvas-shot{--rail:26px;height:min(57svh,530px)}
+  .canvas-stage{margin-bottom:22px}
+  .canvas-panel[data-side]{position:relative;inset:auto!important;width:auto;translate:none;margin:8px auto 0;box-shadow:none}
+  .canvas-panel::before{display:none}
+}
+@media(max-width:420px){.canvas-actions{justify-content:space-between}.wrap>.card{padding-inline:14px}}
